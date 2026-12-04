@@ -94,7 +94,7 @@ variable "retention_policy" {
   default = null
 
   validation {
-    condition     = var.retention_policy == null || var.retention_policy.retention_period >= 1
+    condition     = var.retention_policy == null ? true : var.retention_policy.retention_period >= 1
     error_message = "retention_period must be at least 1 second."
   }
 }
